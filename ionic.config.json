@@ -1,0 +1,7 @@
+{
+  "name": "Split.Equal",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular-standalone"
+}

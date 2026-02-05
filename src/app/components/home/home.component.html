@@ -1,0 +1,210 @@
+<ion-header>
+  <div class="nav-header">
+    <h3>Split-Equal 💸</h3>
+    <a (click)="openModal('new_user_modal')">
+       <button class="primary"  >Add user</button>
+      <!-- <ion-button size="small">Add user</ion-button> -->
+    </a>
+  </div>
+</ion-header>
+<ion-content class="ion-padding">
+  <div class="card">
+    <div class="table-card-header">
+      <div class="search-input">
+        <input placeholder="Search by name or purpose" (input)="onSearch($event.target.value)" />
+        <img src="assets/icon/search_icon.svg" width="12px" height="12px" alt="">
+      </div>
+    </div>
+    <div class="user-list">
+      @for (user of users; track $index) {
+      <div>
+        <span>{{user}}</span>
+        <a (click)="removefilter(user)">
+          <img src="assets/icon/x-close.svg" alt="x-close.svg"></a>
+      </div>}
+    </div>
+    <div class="custom-table">
+      <table>
+        <thead>
+          <tr>
+            <th>Payer Name</th>
+            <th>Paid (₹)</th>
+            <th>Balance</th>
+          </tr>
+        </thead>
+        <tbody>
+          @if(filteredRecords.length > 0){
+          @for (row of filteredRecords; track $index) {
+          <tr>
+            <td>{{row?.name || '-'}}</td>
+            <td>{{row?.paid || '-'}}</td>
+            <td>{{row?.purpose|| '-'}}</td>
+          </tr>
+          }
+          }@else{
+          <tr>
+            <td style="text-align: center;" colspan="3">
+              No record found..
+            </td>
+          </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+    <div class="table-footer">
+      <button (click)="openModal('record_modal')" class="without-border-bg" type="button">
+        <img width="12px" height="12px" src="assets/icon/plus-blue.svg" alt="plus-blue.svg" />
+        <span> Add Attribute</span>
+      </button>
+    </div>
+  </div>
+  <!-- total summary -->
+  <ion-accordion-group [value]="['first']">
+    <ion-accordion value="first">
+      <ion-item slot="header" color="dark">
+        <ion-label>Total Summary 💰</ion-label>
+      </ion-item>
+      <div  slot="content">
+        <div class="summary-box card">
+          <div class="summary-row">
+            <span>Total Expense</span>
+            <span>₹ {{ summaryData.totalExpense ?? 0 }}</span>
+          </div>
+
+          <div class="summary-row">
+            <span>People</span>
+            <span>{{ summaryData.totalPeople ?? 0 }}</span>
+          </div>
+
+          <div class="summary-row">
+            <span>Per Head</span>
+            <span>₹ {{ summaryData.perHead ?? 0 | number:'1.2-2' }}</span>
+          </div>
+
+          <div class="summary-divider"></div>
+          @for (u of summaryData.PersonSummary; track $index) {
+          <div class="summary-user" [class.pay]=" u.balance < 0" [class.receive]="u.balance > 0">
+            <span class="name">{{ u.name }}</span>
+            <span class="amount">
+              {{ u.balance > 0 ? '+₹' + u.balance : '-₹' + (u.balance * -1) }}
+            </span>
+          </div>
+          }
+        </div>
+      </div>
+    </ion-accordion>
+  </ion-accordion-group>
+  <!-- <div class="summary-box card">
+    <div class="summary-title">
+      💰 Total Summary
+    </div>
+    <div class="summary-row">
+      <span>Total Expense</span>
+      <span>₹ {{ summaryData.totalExpense ?? 0 }}</span>
+    </div>
+
+    <div class="summary-row">
+      <span>People</span>
+      <span>{{ summaryData.totalPeople ?? 0 }}</span>
+    </div>
+
+    <div class="summary-row">
+      <span>Per Head</span>
+      <span>₹ {{ summaryData.perHead ?? 0 | number:'1.2-2' }}</span>
+    </div>
+
+    <div class="summary-divider"></div>
+    @for (u of summaryData.PersonSummary; track $index) {
+    <div class="summary-user" [class.pay]=" u.balance < 0" [class.receive]="u.balance > 0">
+      <span class="name">{{ u.name }}</span>
+      <span class="amount">
+        {{ u.balance > 0 ? '+₹' + u.balance : '-₹' + (u.balance * -1) }}
+      </span>
+    </div>
+    }
+  </div> -->
+</ion-content>
+
+<!-- add new records form modal -->
+@if (isOpenRecord) {
+<div class="modal-backdrop"></div>
+<!-- Modal -->
+<div class="modal">
+  <div class="modal-header">
+    <h3>Add Record</h3>
+  </div>
+  <a class="modal-close-icon" (click)="closeModal()">
+    <img src="assets/icon/x-close.svg" alt="close.svg"></a>
+
+  <div class="modal-body">
+    <form class="" [formGroup]="recordForm" (ngSubmit)="submitRecord()">
+      <div>
+        <label class="required" for="name">Purpose</label>
+        <input type="text" placeholder="Purpose" formControlName="purpose" />
+        @if (recordForm.get('purpose')?.touched && recordForm.get('purpose')?.invalid) {
+        <ion-text color="danger">
+          Purpose is required
+        </ion-text>
+        }
+      </div>
+      <div>
+        <label class="required" for="name">Amount</label>
+        <input type="text" type="number" placeholder="Paid Amount ₹" formControlName="paid" />
+        @if (recordForm.get('paid')?.touched && recordForm.get('paid')?.invalid) {
+        <ion-text color="danger">
+          Enter valid amount
+        </ion-text>
+        }
+      </div>
+      <div>
+        <ion-radio-group formControlName="name">
+          @for (user of users; track user) {
+          <ion-radio [value]="user">{{ user }}</ion-radio>
+          }
+        </ion-radio-group>
+        @if (recordForm.get('name')?.touched && recordForm.get('name')?.invalid) {
+        <ion-text color="danger">
+          Name is required
+        </ion-text>
+        }
+      </div>
+      <button class="primary" type="submit" >Submit</button>
+      <!-- <ion-button expand="block" shape="round" type="submit">
+        Add
+      </ion-button> -->
+    </form>
+  </div>
+</div>
+}
+
+<!-- add new user form modal -->
+@if (isOpenNewUser) {
+<div class="modal-backdrop"></div>
+<!-- Modal -->
+<div class="modal">
+  <div class="modal-header">
+    <h3>Add New Member</h3>
+  </div>
+  <a class="modal-close-icon" (click)="closeModal()">
+    <img src="assets/icon/x-close.svg" alt="close.svg"></a>
+
+  <div class="modal-body">
+
+    <form class="" [formGroup]="userForm" (ngSubmit)="submitUser()">
+      <div>
+        <label class="required" for="name">Member Name</label>
+        <input type="text" placeholder="Name" formControlName="name" />
+        @if (userForm.get('name')?.touched && userForm.get('name')?.invalid) {
+        <ion-text color="danger">
+          Name is required
+        </ion-text>
+        }
+      </div>
+ <button class="primary" type="submit" >Submit</button>
+      <!-- <ion-button size="full" shape="round" type="submit">
+        Add
+      </ion-button> -->
+    </form>
+  </div>
+</div>
+}
