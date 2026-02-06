@@ -36,14 +36,109 @@
 /* @import "@ionic/angular/css/palettes/dark.class.css"; */
 @import '@ionic/angular/css/palettes/dark.system.css';
 
-* {
-    margin: 0;
-    padding: 0;
-    font-family: sans-serif;
-    box-sizing: border-box;
-    scrollbar-width: thin !important;
-    scrollbar-color: #424A56 #191D23 !important;
+:root {
+    --bg-main: #000;
+    --bg-card: #191d23;
+    --border-color: #424a56;
+    --text-main: #fff;
+
+    --success: #2dd36f;
+    --danger: #eb445a;
+
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        scrollbar-width: thin;
+        scrollbar-color: var(--border-color) var(--bg-card);
+        font-family: sans-serif;
+    }
+
+    body,
+    ion-content::part(background) {
+        background: var(--bg-main);
+    }
+
+    label,
+    th,
+    td,
+    span,
+    h3,
+    h5 {
+        color: var(--text-main);
+        font-size: 12px;
+    }
+
+    input {
+        width: 100%;
+        height: 26px;
+        padding: 6px 8px;
+        font-size: 12px;
+        border-radius: 4px;
+        border: 1px solid var(--border-color);
+        background: transparent;
+    }
+
+    input:focus {
+        outline: none;
+    }
+
+    /* Buttons */
+    button.primary {
+        padding: 8px 12px;
+        border-radius: 4px;
+        background: #fff;
+        color: #000;
+        font-weight: 600;
+    }
+
+    /* Modal base */
+    .modal-backdrop {
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, .55);
+        z-index: 1000;
+    }
+
+    .modal {
+        position: fixed;
+        top: 40%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        width: 90%;
+        max-width: 420px;
+        background: var(--bg-card);
+        border: 1px solid var(--border-color);
+        z-index: 1001;
+    }
 }
+
+.search-input {
+    position: relative;
+
+    input {
+        padding: 4px 4px 4px 24px;
+        width: 60%;
+    }
+
+    img {
+        width: 12px;
+        height: 12px;
+        position: absolute;
+        left: 6px;
+        top: 26%;
+    }
+}
+
+
+// * {
+//     margin: 0;
+//     padding: 0;
+//     font-family: sans-serif;
+//     box-sizing: border-box;
+//     scrollbar-width: thin !important;
+//     scrollbar-color: #424A56 #191D23 !important;
+// }
 
 body,
 ion-content::part(background) {
@@ -60,17 +155,25 @@ label {
     color: #eb445a;
 }
 
-label,
-th,
-td,
-h3,
-h5,
-span {
-    color: #ffff;
+.pay-tag {
+    background: linear-gradient(135deg, #8b1e2d, #5c141d);
 }
 
-ion-accordion-group {
-    margin-top: 10px;
+.receive-tag {
+    background: linear-gradient(135deg, #1f7a53, #145c3f);
+}
+
+// label,
+// th,
+// td,
+// h3,
+// h5,
+// span {
+//     color: #ffff;
+// }
+
+ion-accordion {
+    margin-top: 10px !important;
     border-radius: 4px;
     border: 1px solid #424A56;
 }
@@ -111,22 +214,22 @@ ion-header .nav-header {
     background-color: #000000;
 }
 
-.warning-msg {
-    color: #eb445a;
-    font-size: 12px;
-    text-align: center;
-    margin-bottom: 1rem;
-}
+// // .warning-msg {
+// //     color: #eb445a;
+// //     font-size: 12px;
+// //     text-align: center;
+// //     margin-bottom: 1rem;
+// // }
 
-input {
-    font-size: 12px;
-    border-radius: 4px;
-    border: 1px solid #424A56;
-    background: #00000026;
-    height: 24px;
-    width: 100%;
-    padding: 12px
-}
+// input {
+//     font-size: 12px;
+//     border-radius: 4px;
+//     border: 1px solid #424A56;
+//     background: #00000026;
+//     height: 24px;
+//     width: 100%;
+//     padding: 12px
+// }
 
 input:focus {
     outline: none;
@@ -147,12 +250,12 @@ input[type="number"]::-webkit-outer-spin-button {
     padding: 4px 0;
 }
 
-.card {
-    background-color: #191D23;
-    border-radius: 4px;
-    padding: 8px;
-    border: 1px solid #424A56;
-}
+// .card {
+//     background-color: #191D23;
+//     border-radius: 4px;
+//     padding: 8px;
+//     border: 1px solid #424A56;
+// }
 
 /* MODAL CSS  */
 /* modal Backdrop */

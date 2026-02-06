@@ -1,150 +1,580 @@
+// .custom-table {
+//     width: 100%;
+//     border: 1px solid #424A56;
+//     border-radius: 4px 4px 0 0;
+//     max-height: 30vh;
+//     overflow: auto;
+
+//     table {
+//         width: 100%;
+
+//         thead {
+//             position: sticky;
+//             z-index: 1;
+//             top: -1px;
+//         }
+//     }
+
+//     table thead tr th:first-child {
+//         border-radius: 4px 0 0 0;
+//     }
+
+//     table thead tr th:last-child {
+//         border-radius: 0 4px 0 0;
+//     }
+// }
+
+
+
+// .user-list {
+//     display: flex;
+//     align-items: center;
+//     gap: 8px;
+//     margin-bottom: 8px;
+//     flex-wrap: wrap;
+
+//     >div {
+//         background: #424A56;
+//         border-radius: 4px;
+//         padding: 4px;
+//         display: inline-flex;
+//         height: fit-content;
+//         align-items: center;
+//         font-size: 10px;
+//         gap: 4px;
+
+//         img {
+//             width: 12px;
+//             height: 12px;
+//             cursor: pointer;
+//         }
+//     }
+// }
+
+// .table-footer {
+//     padding: 8px;
+//     border: 1px solid #424A56;
+//     border-top: 0;
+//     border-radius: 0 0 4px 4px;
+//     box-shadow: 0px -16px 16px 0px rgba(255, 255, 255, 0.1);
+// }
+
+// ion-title {
+//     color: #ffffff;
+//     padding: 0;
+// }
+
+
+
+// .custom-table th,
+// .custom-table td {
+//     padding: 8px;
+//     font-weight: 500;
+//     font-size: 12px;
+//     text-align: left;
+//     border-bottom: 1px solid #424A56;
+// }
+
+// .custom-table th {
+//     background: #000000;
+// }
+
+// .receive {
+//     color: #2dd36f;
+// }
+
+// .pay {
+//     color: #eb445a;
+// }
+
+
+
+// .custom-table tbody tr:last-child td {
+//     border-bottom: 0;
+// }
+
+// .table-card-header {
+//     margin-bottom: 8px;
+
+//     .search-input {
+//         position: relative;
+
+//         input {
+//             padding: 4px 4px 4px 24px;
+//             width: 60%;
+//         }
+
+//         img {
+//             width: 12px;
+//             height: 12px;
+//             position: absolute;
+//             left: 6px;
+//             top: 26%;
+//         }
+//     }
+// }
+
+// .dark-input {
+//     --background: #191D23;
+//     --border-radius: 4px;
+//     --padding-start: 12px;
+//     --highlight-height: 0;
+//     margin-bottom: 14px;
+
+// }
+
+// ion-button {
+//     --background: #fff;
+//     --color: #000000;
+//     font-weight: 600;
+//     text-transform: none;
+// }
+
+// form {
+//     >div {
+//         margin-bottom: 1rem;
+//     }
+
+//     ion-text {
+//         font-size: 10px;
+//         margin-top: 2px;
+//         --ion-color-base: #eb445a
+//     }
+
+//     ion-radio {
+//         font-size: 12px;
+//         margin-right: 12px;
+//     }
+// }
+
+// ion-radio::part(container) {
+//     width: 14px;
+//     height: 14px;
+// }
+
+// ion-radio::part(label) {
+//     margin-right: 4px;
+// }
+
+// ion-toolbar::part(background) {
+//     background: #191D23;
+// }
+
+// ion-toolbar::part(container) {
+//     min-height: 0;
+//     padding: 10px;
+// }
+
+// ion-toolbar::part(content) {
+//     display: flex;
+//     align-items: center;
+// }
+
+// ion-content::part(scroll) {
+//     padding: 8px;
+// }
+
+
+// // summary card
+// // .summary-box {
+// //     padding: 8px;
+// //     border: 0;
+// //     font-size: 12px;
+// // }
+
+// // .summary-title {
+// //     font-weight: 600;
+// //     margin-bottom: 8px;
+// //     color: #fff;
+// // }
+
+// // .summary-row {
+// //     display: flex;
+// //     justify-content: space-between;
+// //     color: #fff;
+// //     margin-bottom: 8px;
+// // }
+
+// // .summary-divider {
+// //     border-top: 1px solid #424a56;
+// //     margin: 8px 0;
+// // }
+
+// // .summary-user {
+// //     display: flex;
+// //     justify-content: space-between;
+// //     padding: 4px 0;
+// //     font-weight: 500;
+
+// //     .name {
+// //         color: #e5e7eb;
+// //     }
+
+// //     .amount {
+// //         font-weight: 600;
+// //     }
+// // }
+
+// // .receive .amount {
+// //     color: #2dd36f;
+// // }
+
+// // .pay .amount {
+// //     color: #eb445a;
+// // }
+
+// .settlement-card {
+//     background: #191d23;
+//     border: 1px solid #424a56;
+//     // border-radius: 8px;
+//     padding: 8px;
+//     color: #fff;
+// }
+
+// /* Header */
+// .settlement-header {
+//     display: flex;
+//     justify-content: space-between;
+//     align-items: center;
+//     font-size: 14px;
+//     font-weight: 600;
+//     margin-bottom: 10px;
+// }
+
+// /* Row */
+// .settlement-row {
+//     display: grid;
+//     grid-template-columns: 1fr auto 1fr auto;
+//     align-items: center;
+//     gap: 8px;
+//     padding: 6px 0;
+//     border-bottom: 1px solid #2a2f3a;
+// }
+
+// .settlement-row:last-child {
+//     border-bottom: 0;
+// }
+
+/* Person block */
+.person {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+}
+
+// .name {
+//     font-weight: 500;
+// }
+
+// /* Tags */
+// .tag {
+//     font-size: 10px;
+//     padding: 2px 6px;
+//     border-radius: 4px;
+//     font-weight: 600;
+// }
+
+// .pay-tag {
+//     background: rgba(235, 68, 90, 0.15);
+//     color: #eb445a;
+// }
+
+// .receive-tag {
+//     background: rgba(45, 211, 111, 0.15);
+//     color: #2dd36f;
+// }
+
+// /* Arrow */
+// .arrow {
+//     font-size: 16px;
+//     opacity: 0.7;
+// }
+
+// // total 
+// .total-summary-new {
+//   background: #191d23;
+//   border: 1px solid #424a56;
+//   border-radius: 12px;
+//   padding: 14px;
+//   color: #fff;
+// }
+
+// /* Header */
+// .summary-header {
+//   display: flex;
+//   justify-content: space-between;
+//   align-items: center;
+//   font-size: 15px;
+//   font-weight: 600;
+//   margin-bottom: 12px;
+// }
+
+// /* Stats Grid */
+// .summary-stats-grid {
+//   display: grid;
+//   grid-template-columns: repeat(3, 1fr);
+//   gap: 10px;
+//   margin-bottom: 14px;
+// }
+
+// .stat {
+//   text-align: center;
+//   border-right: 1px solid #2a2f3a;
+// }
+
+// .stat:last-child {
+//   border-right: none;
+// }
+
+// .stat label {
+//   font-size: 11px;
+//   opacity: 0.7;
+// }
+
+// .stat strong {
+//   display: block;
+//   font-size: 14px;
+//   margin-top: 4px;
+// }
+
+// /* Balance Cards */
+// .balance-cards {
+//   display: grid;
+//   grid-template-columns: repeat(2, 1fr);
+//   gap: 10px;
+// }
+
+// /* Card Base */
+// .balance-card {
+//   border-radius: 10px;
+//   padding: 12px;
+//   color: #fff;
+//   box-shadow: inset 0 0 0 1px rgba(255,255,255,0.05);
+// }
+
+// /* Plus */
+// .balance-card.plus {
+//   background: linear-gradient(135deg, #1f7a53, #145c3f);
+// }
+
+// /* Minus */
+// .balance-card.minus {
+//   background: linear-gradient(135deg, #8b1e2d, #5c141d);
+// }
+
+// /* Card Header */
+// .card-header {
+//   display: flex;
+//   align-items: center;
+//   gap: 6px;
+//   font-size: 13px;
+//   font-weight: 600;
+// }
+
+// .icon {
+//   width: 18px;
+//   height: 18px;
+//   border-radius: 50%;
+//   background: rgba(255,255,255,0.2);
+//   display: flex;
+//   align-items: center;
+//   justify-content: center;
+//   font-weight: 700;
+// }
+
+/* Amount */
+.settlement-amount {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-main);
+}
+
+
+.card {
+    >div {
+        margin-top: 8px;
+    }
+
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    padding: 8px;
+}
+
 .custom-table {
-    width: 100%;
-    border: 1px solid #424A56;
-    border-radius: 4px 4px 0 0;
+    border: 1px solid var(--border-color);
     max-height: 30vh;
     overflow: auto;
 
     table {
         width: 100%;
 
-        thead{
+        thead {
             position: sticky;
             z-index: 1;
             top: -1px;
         }
     }
 
-    table thead tr th:first-child {
-        border-radius: 4px 0 0 0;
+    th,
+    td {
+        padding: 8px;
+        font-size: 12px;
+        border-bottom: 1px solid var(--border-color);
     }
 
-    table thead tr th:last-child {
-        border-radius: 0 4px 0 0;
+    th {
+        background: #000;
+        position: sticky;
+        top: 0;
     }
-}
-::ng-deep ion-item .ion-accordion-toggle-icon{
-    width: 20px;
 }
 
 .user-list {
     display: flex;
-    align-items: center;
-    gap: 8px;
-    margin-bottom: 8px;
+    gap: 6px;
     flex-wrap: wrap;
 
     >div {
-        background: #424A56;
-        border-radius: 4px;
-        padding: 4px;
-        display: inline-flex;
-        height: fit-content;
-        align-items: center;
+        background: var(--border-color);
+        padding: 4px 6px;
         font-size: 10px;
+        border-radius: 4px;
+        display: flex;
+        align-items: center;
         gap: 4px;
 
         img {
             width: 12px;
-            height: 12px;
-            cursor: pointer;
         }
     }
 }
 
-.table-footer {
+
+.total-summary-new {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    padding: 12px;
+}
+
+.summary-stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    margin-bottom: 12px;
+
+    .stat {
+        text-align: center;
+        border-right: 1px solid var(--border-color);
+
+        &:last-child {
+            border-right: 0;
+        }
+
+        label {
+            opacity: .7;
+            font-size: 11px;
+        }
+
+        strong {
+            display: block;
+            margin-top: 4px;
+            color: var(--text-main);
+        }
+    }
+}
+
+.balance-cards {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+}
+
+.balance-card {
+    padding: 12px;
+    border-radius: 8px;
+
+    &.plus {
+        background: linear-gradient(135deg, #1f7a53, #145c3f);
+    }
+
+    &.minus {
+        background: linear-gradient(135deg, #8b1e2d, #5c141d);
+    }
+
+    .amount {
+        margin-top: 8px;
+        font-size: 16px;
+        font-weight: 700;
+    }
+}
+
+// sattlement summary 
+.settlement-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
     padding: 8px;
-    border: 1px solid #424A56;
-    border-top: 0;
-    border-radius: 0 0 4px 4px;
 }
 
-ion-title {
-    color: #ffffff;
-    padding: 0;
+.settlement-row {
+     display: grid;
+    grid-template-columns: 0fr 28px 0fr 28px auto;
+    align-items: center;
+    padding: 10px 0;
+    border-bottom: 1px solid #2a2f3a;
 }
 
-
-
-.custom-table th,
-.custom-table td {
-    padding: 8px;
-    font-weight: 500;
-    font-size: 12px;
-    text-align: left;
-    border-bottom: 1px solid #424A56;
-}
-
-.custom-table th {
-    background: #000000;
-}
-
-.receive {
-    color: #2dd36f;
+/* Arrow */
+.arrow {
+    font-size: 16px;
+    opacity: 0.7;
+    color: var(--text-main);
 }
 
 .pay {
-    color: #eb445a;
+    color: var(--danger);
 }
 
-
-
-.custom-table tbody tr:last-child td {
-    border-bottom: 0;
+.receive {
+    color: var(--success);
 }
 
-.table-card-header {
-    margin-bottom: 8px;
-
-    .search-input {
-        position: relative;
-
-        input {
-            padding: 4px 4px 4px 24px;
-            width: 60%;
-        }
-
-        img {
-            width: 12px;
-            height: 12px;
-            position: absolute;
-            left: 6px;
-            top: 26%;
-        }
-    }
+.tag {
+    font-size: 10px;
+    padding: 2px 6px;
+    border-radius: 4px;
 }
 
-.dark-input {
-    --background: #191D23;
-    --border-radius: 4px;
-    --padding-start: 12px;
-    --highlight-height: 0;
-    margin-bottom: 14px;
-
-}
-
-ion-button {
-    --background: #fff;
-    --color: #000000;
+/* Card Header */
+.card-header {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
     font-weight: 600;
-    text-transform: none;
 }
 
-form {
-    >div {
-        margin-bottom: 1rem;
-    }
+.icon {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+}
 
-    ion-text {
-        font-size: 10px;
-        margin-top: 2px;
-        --ion-color-base: #eb445a
-    }
+/* Amount */
+.amount {
+    margin-top: 10px;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--text-main);
+}
 
-    ion-radio {
-        font-size: 12px;
-        margin-right: 12px;
-    }
+::ng-deep ion-item .ion-accordion-toggle-icon {
+    width: 20px;
 }
 
 ion-radio::part(container) {
@@ -171,54 +601,35 @@ ion-toolbar::part(content) {
 }
 
 ion-content::part(scroll) {
-    padding: 8px;
+    padding: 8px 4px;
 }
 
-
-// summary card
-.summary-box {
-  padding: 8px;
-  border: 0;
-  font-size: 12px;
+.settlement-row {
+    display: grid;
+        grid-template-columns: auto 80px 1fr 80px 80px;
+    align-items: center;
+    padding: 10px 0;
+    border-bottom: 1px solid #2a2f3a;
 }
 
-.summary-title {
-  font-weight: 600;
-  margin-bottom: 8px;
-  color: #fff;
+.arrow-line {
+  position: relative;
+  height: 2px;
+  background: #6b7280;
+  opacity: 0.7;
+  width: 50%;
+  margin-left: 10px;
 }
 
-.summary-row {
-  display: flex;
-  justify-content: space-between;
-      color: #fff;
-    margin-bottom: 8px;
-}
-
-.summary-divider {
-  border-top: 1px solid #424a56;
-  margin: 8px 0;
-}
-
-.summary-user {
-  display: flex;
-  justify-content: space-between;
-  padding: 4px 0;
-  font-weight: 500;
-
-  .name {
-    color: #e5e7eb;
-  }
-
-  .amount {
-    font-weight: 600;
-  }
-}
-
-.receive .amount {
-  color: #2dd36f;
-}
-
-.pay .amount {
-  color: #eb445a;
+/* Arrow head */
+.arrow-line::after {
+  content: '';
+  position: absolute;
+  right: -2px;
+  top: 50%;
+  transform: translateY(-50%) rotate(45deg);
+  width: 8px;
+  height: 8px;
+  border-right: 2px solid #6b7280;
+  border-top: 2px solid #6b7280;
 }
