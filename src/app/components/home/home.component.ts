@@ -7,6 +7,7 @@ interface PersonSummary {
   name: string;
   balance: number;
   amount: number;
+  status: string;
 }
 interface SettlementSummary {
   from: string;
@@ -16,8 +17,8 @@ interface SettlementSummary {
 interface Summary {
   totalExpense?: number;
 
-  peopleCount?: number;
-  perHead?: number;
+  peopleCount: number |0;
+  perHead: number | 0;
   personSummary?: PersonSummary[];
   settlements?: SettlementSummary[];
 }
@@ -31,7 +32,7 @@ interface Summary {
 export class HomeComponent implements OnInit {
   private fb = inject(FormBuilder)
   private toastController = inject(ToastController)
-
+  summaryData !: Summary
   public records: any[] = [];
 
   filteredRecords: any[] = [];
@@ -50,39 +51,30 @@ export class HomeComponent implements OnInit {
   });
 
   ngOnInit(): void {
-    // this.records = this.generateDummyRecords(100);
-
     this.getfilterUser();
     this.getRecords()
   }
   private getRecords() {
     const records = localStorage.getItem('records') ?? ''
-    this.records = JSON.parse(records)
-    this.getfilterRecords()
-    this.getSummary()
+    if (records) {
+      this.records = JSON.parse(records)
+      this.getfilterRecords()
+      this.getSummary()
+    }
   }
   private getSummary() {
     const summary = this.calculateTripSettlement(this.records);
     this.summaryData = summary
     console.log(summary);
-
-    // const total = this.getTotalExpenditure(this.records)
-    // const perHeadCost = total / 2;
-    // const totalPeople = this.users.length;
-    // const perPersonPayer = this.getPersonSummary(this.records)
-    // const summary = {
-    //   totalExpense: total,
-    //   totalPeople: totalPeople,
-    //   perHead: perHeadCost,
-    //   PersonSummary: perPersonPayer
-    // }
-    // // this.summaryData = summary
-    // console.log(summary, this.records);
   }
   calculateTripSettlement(records: any[]) {
     // unique people
-    const users = [...new Set(records.map(r => r.name))];
+    console.log();
+    
+    const users = [...this.users];
     const peopleCount = users.length;
+    console.log(peopleCount);
+    
 
     // 1️⃣ Total expense
     const totalExpense = records.reduce((sum, r) => sum + r.paid, 0);
@@ -154,67 +146,6 @@ export class HomeComponent implements OnInit {
     };
   }
 
-  // calculateTripSettlement(records: any[]) {
-  //   const peopleCount = [...new Set(records.map(r => r.name))]?.length;
-
-  //   // 1️⃣ Total expense
-  //   const totalExpense = records.reduce((sum, r) => sum + r.paid, 0);
-
-  //   // 2️⃣ Per head share
-  //   const perHead = totalExpense / peopleCount;
-
-  //   // 3️⃣ Total paid by each person
-  //   const paidByUser: any = {};
-  //   records.forEach(r => {
-  //     paidByUser[r.name] = (paidByUser[r.name] || 0) + r.paid;
-  //   });
-
-  //   // 4️⃣ Balance calculation (+ / -)
-  //   const balances = Object.keys(paidByUser).map(name => ({
-  //     name,
-  //     paid: paidByUser[name],
-  //     balance: +(paidByUser[name] - perHead).toFixed(2)
-  //   }));
-
-  //   // 5️⃣ Separate creditors & debtors
-  //   const creditors = balances.filter(b => b.balance > 0);
-  //   const debtors = balances.filter(b => b.balance < 0);
-
-  //   // 6️⃣ Settlement mapping
-  //   const settlements: any[] = [];
-
-  //   let i = 0, j = 0;
-  //   while (i < debtors.length && j < creditors.length) {
-  //     const debtor = debtors[i];
-  //     const creditor = creditors[j];
-
-  //     const amount = Math.min(
-  //       Math.abs(debtor.balance),
-  //       creditor.balance
-  //     );
-
-  //     settlements.push({
-  //       from: debtor.name,
-  //       to: creditor.name,
-  //       amount: +amount.toFixed(2)
-  //     });
-
-  //     debtor.balance += amount;
-  //     creditor.balance -= amount;
-
-  //     if (Math.abs(debtor.balance) < 0.01) i++;
-  //     if (Math.abs(creditor.balance) < 0.01) j++;
-  //   }
-
-  //   return {
-  //     totalExpense: +totalExpense.toFixed(2),
-  //     perHead: +perHead.toFixed(2),
-  //     PersonSummarybalances,
-  //     peopleCount,
-  //     settlements
-  //   };
-  // }
-
   getPersonSummary(records: any) {
     return this.users?.map((u: any) => {
       return {
@@ -249,10 +180,10 @@ export class HomeComponent implements OnInit {
 
   getfilterUser() {
     const list = localStorage.getItem('userList') ?? ''
-    this.users = JSON.parse(list)
-    // this.users = [
-    //   ...new Set(this.filteredRecords.map(r => r?.name))
-    // ];
+    if (list)
+      this.users = JSON.parse(list);
+    console.log(this.users);
+    
   }
 
   openModal(type: string) {
@@ -295,6 +226,7 @@ export class HomeComponent implements OnInit {
     this.getfilterRecords();
     this.recordForm.reset()
     this.closeModal()
+    this.getSummary()
 
   }
   submitUser() {
@@ -315,6 +247,7 @@ export class HomeComponent implements OnInit {
     localStorage.setItem('userList', JSON.stringify(this.users))
     this.userForm.reset()
     this.closeModal()
+    this.getSummary()
   }
 
   async presentToast(message: string, position?: 'top' | 'middle' | 'bottom') {
@@ -325,10 +258,5 @@ export class HomeComponent implements OnInit {
     });
     await toast.present();
   }
-
-
-  summaryData: Summary = {
-  }
-
 
 }

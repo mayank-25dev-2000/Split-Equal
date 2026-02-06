@@ -44,6 +44,7 @@
 
     --success: #2dd36f;
     --danger: #eb445a;
+    --color: unset;
 
     * {
         margin: 0;
@@ -71,25 +72,35 @@
 
     input {
         width: 100%;
-        height: 26px;
         padding: 6px 8px;
         font-size: 12px;
         border-radius: 4px;
         border: 1px solid var(--border-color);
         background: transparent;
+        color: var(--text-main);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        height: 36px;
     }
 
     input:focus {
         outline: none;
+        border-color: #707A89;
     }
 
     /* Buttons */
-    button.primary {
+    button .primary {
         padding: 8px 12px;
         border-radius: 4px;
         background: #fff;
         color: #000;
         font-weight: 600;
+    }
+
+    .submit-btn {
+        width: 100%;
+        padding: 12px;
     }
 
     /* Modal base */
@@ -117,32 +128,21 @@
     position: relative;
 
     input {
-        padding: 4px 4px 4px 24px;
+        padding: 4px 4px 4px 30px;
         width: 60%;
     }
 
     img {
-        width: 12px;
-        height: 12px;
+        width: 18px;
+        height: 18px;
         position: absolute;
         left: 6px;
-        top: 26%;
+        top: 20%;
     }
 }
 
-
-// * {
-//     margin: 0;
-//     padding: 0;
-//     font-family: sans-serif;
-//     box-sizing: border-box;
-//     scrollbar-width: thin !important;
-//     scrollbar-color: #424A56 #191D23 !important;
-// }
-
-body,
-ion-content::part(background) {
-    background-color: #000000;
+ion-radio .native-wrapper .radio-icon {
+    border-color: unset;
 }
 
 label {
@@ -163,14 +163,11 @@ label {
     background: linear-gradient(135deg, #1f7a53, #145c3f);
 }
 
-// label,
-// th,
-// td,
-// h3,
-// h5,
-// span {
-//     color: #ffff;
-// }
+input::placeholder {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
 
 ion-accordion {
     margin-top: 10px !important;
@@ -202,37 +199,19 @@ button.primary {
 
 
 ion-header .nav-header {
-    h3 {
-        margin: 0;
+
+    img {
+        height: 50px;
+        width: 120px;
     }
 
     padding: 16px 8px;
+    align-items: center;
     display: flex;
     justify-content: space-between;
     box-shadow: 0px 0px 10px 0px rgb(255 255 255 / 40%);
     border-bottom: 1px solid #424A56;
     background-color: #000000;
-}
-
-// // .warning-msg {
-// //     color: #eb445a;
-// //     font-size: 12px;
-// //     text-align: center;
-// //     margin-bottom: 1rem;
-// // }
-
-// input {
-//     font-size: 12px;
-//     border-radius: 4px;
-//     border: 1px solid #424A56;
-//     background: #00000026;
-//     height: 24px;
-//     width: 100%;
-//     padding: 12px
-// }
-
-input:focus {
-    outline: none;
 }
 
 input[type="number"]::-webkit-inner-spin-button,
@@ -250,12 +229,6 @@ input[type="number"]::-webkit-outer-spin-button {
     padding: 4px 0;
 }
 
-// .card {
-//     background-color: #191D23;
-//     border-radius: 4px;
-//     padding: 8px;
-//     border: 1px solid #424A56;
-// }
 
 /* MODAL CSS  */
 /* modal Backdrop */
@@ -296,14 +269,28 @@ input[type="number"]::-webkit-outer-spin-button {
 
 /* modal Header */
 .modal-header {
-    padding: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: start;
+    padding: 16px 20px;
+    border-bottom: 1px solid #1f2937;
     border-bottom: 1px solid #424a56;
 
     h3 {
-        font-size: 15px;
-        margin: 0;
+        font-size: 18px;
+    }
+
+    p {
+        margin: 4px 0 0;
+        font-size: 13px;
+        color: #9ca3af;
     }
 }
+/* Body */
+.modal-body {
+    padding: 18px 20px;
+}
+
 
 .close-btn {
     background: none;
@@ -312,17 +299,6 @@ input[type="number"]::-webkit-outer-spin-button {
     font-size: 18px;
 }
 
-/* modal Body */
-.modal-body {
-    padding: 12px;
-
-    // label {
-    //     font-size: 12px;
-    //     display: block;
-    //     margin: 10px 0 4px;
-    // }
-
-}
 
 /* modal Animation */
 @keyframes slideUp {
